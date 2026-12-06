@@ -82,30 +82,6 @@ def create_app(
             return journals_partial(request, str(ex))
         return journals_partial(request, notice=notice)
 
-    def state_change(request: Request, action, name: str):
-        """
-        Apply an activate/deactivate and update the published site.
-
-        The file monitor does not watch the journal registry, so the site
-        has to be rebuilt here to add or remove the journal and refresh
-        the index page.
-        """
-        try:
-            action(name)
-        except services.ServiceError as ex:
-            return journals_partial(request, str(ex))
-        try:
-            run = runner().start([])
-        except BuildInProgress:
-            return journals_partial(
-                request,
-                notice="Saved. A build is running: run Build all when it "
-                "finishes to update the site.",
-            )
-        return journals_partial(
-            request, notice="Saved. Rebuilding the site:", run_id=run.id
-        )
-
     @app.get("/", response_class=HTMLResponse)
     def index(request: Request):
         if (resp := not_configured(request)) is not None:
@@ -147,11 +123,22 @@ def create_app(
 
     @app.post("/journals/{name}/activate", response_class=HTMLResponse)
     def activate(request: Request, name: str):
-        return state_change(request, services.activate_journal, name)
+        return journal_action(
+            request,
+            services.activate_journal,
+            name,
+            notice="Active. The file monitor rebuilds this journal again.",
+        )
 
     @app.post("/journals/{name}/deactivate", response_class=HTMLResponse)
     def deactivate(request: Request, name: str):
-        return state_change(request, services.deactivate_journal, name)
+        return journal_action(
+            request,
+            services.deactivate_journal,
+            name,
+            notice="Archived. The journal stays published, but the file "
+            "monitor no longer rebuilds it.",
+        )
 
     # -------------------- mkdocs.yml --------------------
 

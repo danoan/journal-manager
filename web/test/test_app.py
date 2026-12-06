@@ -79,24 +79,18 @@ class TestJournals:
         assert "/deregister" not in client.get("/").text
         assert client.post("/journals/j/deregister").status_code == 404
 
-    def test_activate_deactivate_rebuild_the_site(self, client, tmp_path):
-        client.post("/journals/create", data={"title": "J"})
-        r = client.post("/journals/j/deactivate")
-        assert "inactive" in r.text
-        assert "Rebuilding the site" in r.text
-        wait_for_build(client, 1)
-
-        r = client.post("/journals/j/activate")
-        assert "Rebuilding the site" in r.text
-        wait_for_build(client, 2)
-        assert (tmp_path / "site" / "j" / "index.html").exists()
-
-    def test_state_change_while_building_asks_for_rebuild(self, client):
+    def test_archive_and_activate_only_change_the_flag(self, client, tmp_path):
         client.post("/journals/create", data={"title": "J"})
         client.post("/builds")
-        r = client.post("/journals/j/deactivate")
-        assert "run Build all" in r.text
         wait_for_build(client, 1)
+
+        r = client.post("/journals/j/deactivate")
+        assert "archived" in r.text
+        assert (tmp_path / "site" / "j" / "index.html").exists()
+        assert client.get("/builds").text.count('href="/builds/') == 1
+
+        r = client.post("/journals/j/activate")
+        assert "archived" not in r.text.split("<table>")[1]
 
     def test_unknown_journal_shows_error(self, client):
         r = client.post("/journals/ghost/activate")
@@ -151,18 +145,33 @@ class TestBuilds:
         assert (site / "index.html").exists()
         assert not (tmp_path / "work" / "build-1").exists()
 
-    def test_build_all_removes_inactive_journals(self, client, tmp_path):
+    def test_build_all_keeps_archived_journals(self, client, tmp_path):
         client.post("/journals/create", data={"title": "A"})
         client.post("/journals/create", data={"title": "B"})
+        client.post("/journals/b/deactivate")
         client.post("/builds")
         wait_for_build(client, 1)
-        assert (tmp_path / "site" / "b").exists()
 
-        client.post("/journals/b/deactivate")
-        wait_for_build(client, 2)
-        assert (tmp_path / "site" / "a" / "index.html").exists()
-        assert not (tmp_path / "site" / "b").exists()
-        assert "Removing b" in client.get("/builds/2/status").text
+        site = tmp_path / "site"
+        assert (site / "a" / "index.html").exists()
+        assert (site / "b" / "index.html").exists()
+
+    def test_build_all_removes_what_is_not_a_journal(self, client, tmp_path):
+        client.post("/journals/create", data={"title": "A"})
+        site = tmp_path / "site"
+        (site / "stale").mkdir(parents=True)
+        client.post("/builds")
+        wait_for_build(client, 1)
+        assert not (site / "stale").exists()
+        assert "Removing stale" in client.get("/builds/1/status").text
+
+    def test_build_single_archived_journal(self, client, tmp_path):
+        client.post("/journals/create", data={"title": "J"})
+        client.post("/journals/j/deactivate")
+        client.post("/builds", data={"journal": "j"})
+        body = wait_for_build(client, 1)
+        assert 'class="badge succeeded"' in body
+        assert (tmp_path / "site" / "j" / "index.html").exists()
 
     def test_build_single_journal_keeps_the_rest(self, client, tmp_path):
         client.post("/journals/create", data={"title": "J"})

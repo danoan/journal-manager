@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Builds</h1>
-<form method="post" action="/builds"><button>Build all active journals and the index page</button></form>
+<form method="post" action="/builds"><button>Build all journals and the index page</button></form>
 {% if not runner.runs() %}
 <p class="muted">No build was run since the server started.</p>
 {% else %}

@@ -6,8 +6,9 @@ served by the http server, the same way the file monitor scripts do it
 (rebuild-modified-journals.sh and build-index-page.sh):
 
     --journal NAME           build one journal and replace site/NAME
-    --journals-folder PATH   build every active journal found in PATH and
-                             the index page, then replace the site content
+    --journals-folder PATH   build every journal found in PATH (active or
+                             archived) and the index page, then replace the
+                             site content
 
 Running in its own process keeps the web server safe: journal-manager
 changes the working directory while building and mkdocs writes straight to
@@ -47,12 +48,14 @@ def run(
         instructions = model.BuildInstructions(
             build_location=str(work),
             build_index=False,
+            build_inactive=True,
             journals_names_to_build=[journal],
         )
     else:
         instructions = model.BuildInstructions(
             build_location=str(work),
             build_index=True,
+            build_inactive=True,
             include_all_folder=str(journals_folder),
         )
 
@@ -71,7 +74,7 @@ def run(
 
     if journal and expected != [journal]:
         print(
-            f"Build failed: {journal} was not built. Is it active?",
+            f"Build failed: {journal} was not built.",
             flush=True,
         )
         return 1
@@ -87,8 +90,8 @@ def run(
         _replace(entry, site / entry.name)
 
     if not journal:
-        # Remove what is not part of the build anymore (e.g. deactivated
-        # journals), but keep the journals that failed to build.
+        # Remove what is not part of the build anymore, but keep the
+        # journals that failed to build.
         keep = {e.name for e in new_entries} | set(failed)
         for entry in site.iterdir():
             if entry.name not in keep:
