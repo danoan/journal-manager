@@ -1,0 +1,28 @@
+FROM alpine:3.22.1
+
+RUN apk add --update --no-cache \
+    bash python3 py3-pip nodejs npm entr gcc python3-dev pipx musl-dev
+
+WORKDIR /journals
+
+RUN python -m venv venv
+ENV PATH="/journals/venv/bin:${PATH}"
+ENV JOURNAL_MANAGER_CONFIG_FOLDER="/journals/.config/journal-manager"
+
+ARG JM_VERSION
+ARG PIP_INDEX_URL
+ARG PIP_TRUSTED_HOST
+COPY docker/scripts/init-stage/install-journal-manager /journals/scripts/init-stage/install-journal-manager
+COPY templates/quick-notes /journals/templates-temp/quick-notes
+RUN /journals/scripts/init-stage/install-journal-manager/install-journal-manager.sh
+
+COPY docker/http-server/package.json /journals/http-server/package.json
+RUN cd http-server && npm install
+COPY docker/http-server/ /journals/http-server/
+
+COPY docker/scripts/execution-stage /journals/scripts/execution-stage
+
+# Fix file watcher on Mac (see: https://github.com/eradman/entr/issues/3)
+ENV ENTR_INOTIFY_WORKAROUND=1
+
+ENTRYPOINT ["scripts/execution-stage/start-script/start-script.sh"]
