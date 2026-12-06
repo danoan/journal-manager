@@ -105,6 +105,7 @@
 <span class="sd">        journal_title: The title of the journal.</span>
 <span class="sd">    Raises:</span>
 <span class="sd">        InvalidLocation if the given location folder does not exist.</span>
+<span class="sd">        DuplicateJournalName if a journal with the same name is registered already.</span>
 <span class="sd">    """</span>
     <span class="n">journal_data_file</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">get_journal_data_file</span><span class="p">()</span>
 
@@ -144,6 +145,11 @@
         <span class="nb">print</span><span class="p">(</span>
             <span class="sa">f</span><span class="s2">"The given directory: </span><span class="si">{</span><span class="n">ex</span><span class="o">.</span><span class="n">locations</span><span class="si">}</span><span class="s2"> does not exist. Please specify an existing directory."</span>
         <span class="p">)</span>
+    <span class="k">except</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">DuplicateJournalName</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"A journal with name </span><span class="si">{</span><span class="n">ex</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is registered already. Please, choose a different name."</span>
+        <span class="p">)</span>
+        <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="get_parser">

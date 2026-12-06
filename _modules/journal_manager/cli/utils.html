@@ -151,14 +151,14 @@
     <span class="n">journal_data_file</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">JournalDataList</span><span class="p">,</span> <span class="n">journal_name</span><span class="p">:</span> <span class="nb">str</span>
 <span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Exit application if journal name exist already.</span>
+<span class="sd">    Check that no registered journal has the given name.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        DuplicateJournalName if a journal with the same name is registered.</span>
 <span class="sd">    """</span>
     <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">journal_data_file</span><span class="o">.</span><span class="n">list_of_journal_data</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">journal_name</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"A journal with name </span><span class="si">{</span><span class="n">journal_name</span><span class="si">}</span><span class="s2"> is registered already. Please, choose a different name."</span>
-            <span class="p">)</span>
-            <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span></div>
+            <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">DuplicateJournalName</span><span class="p">(</span><span class="n">journal_name</span><span class="p">)</span></div>
 
 
 

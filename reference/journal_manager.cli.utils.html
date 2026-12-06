@@ -99,10 +99,13 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="journal_manager.cli.utils.ensure_journal_name_is_unique">
 <span class="sig-prename descclassname"><span class="pre">journal_manager.cli.utils.</span></span><span class="sig-name descname"><span class="pre">ensure_journal_name_is_unique</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">journal_data_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">JournalDataList</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">journal_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/journal_manager/cli/utils.html#ensure_journal_name_is_unique"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#journal_manager.cli.utils.ensure_journal_name_is_unique" title="Link to this definition"></a></dt>
-<dd><p>Exit application if journal name exist already.</p>
+<dd><p>Check that no registered journal has the given name.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>DuplicateJournalName if a journal with the same name is registered.</strong> – </p>
+</dd>
+<dt class="field-even">Parameters<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
 <li><p><strong>journal_data_file</strong> (<em>JournalDataList</em>)</p></li>
 <li><p><strong>journal_name</strong> (<em>str</em>)</p></li>
 </ul>
