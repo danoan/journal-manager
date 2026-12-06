@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>journal-manager is not configured</h1>
+<p class="error">{{ problem }}</p>
+<p>Set <code>JOURNAL_MANAGER_CONFIG_FOLDER</code> and run <code>jm setup init</code>, then restart this server.</p>
+{% endblock %}

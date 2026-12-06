@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Journals</h1>
+<div id="journals">{% include "_journals.html" %}</div>
+
+<fieldset>
+  <legend>Create a journal</legend>
+  <form hx-post="/journals/create" hx-target="#journals" hx-swap="innerHTML">
+    <input type="text" name="title" placeholder="Title" required>
+    <button>Create</button>
+  </form>
+</fieldset>
+
+<fieldset>
+  <legend>Register an existing journal</legend>
+  <p class="muted">The folder must be placed directly inside the journals folder.</p>
+  <form hx-post="/journals/register" hx-target="#journals" hx-swap="innerHTML">
+    <input type="text" name="title" placeholder="Title" required>
+    <input type="text" name="location_folder" placeholder="Journal folder" required>
+    <button>Register</button>
+  </form>
+</fieldset>
+
+<fieldset>
+  <legend>Build</legend>
+  <form method="post" action="/builds">
+    <button>Build all active journals and the index page</button>
+  </form>
+</fieldset>
+{% endblock %}

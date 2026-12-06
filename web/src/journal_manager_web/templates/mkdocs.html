@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ journal.name }} - mkdocs.yml{% endblock %}
+{% block content %}
+<h1>{{ journal.title }} <span class="muted">mkdocs.yml</span></h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if message %}<p class="ok">{{ message }}</p>{% endif %}
+<form method="post">
+  <textarea name="content" spellcheck="false">{{ content }}</textarea>
+  <p><button>Save</button> <a href="/">Back</a></p>
+</form>
+{% endblock %}
