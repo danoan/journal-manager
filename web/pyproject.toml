@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "journal-manager-web"
+version = "0.1"
+description = "Web UI for journal-manager"
+requires-python = ">=3.10"
+dependencies = [
+  "journal-manager",
+  "fastapi",
+  "uvicorn",
+  "jinja2",
+  "python-multipart",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "httpx"]
+
+[project.scripts]
+jm-web = "journal_manager_web.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+journal_manager_web = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]

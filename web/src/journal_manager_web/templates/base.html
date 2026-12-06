@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}journal-manager{% endblock %}</title>
+  <script src="/static/htmx.min.js"></script>
+  <style>
+    :root { color-scheme: light dark; --muted: #888; --err: #c0392b; --ok: #1e8449; }
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 0 auto; padding: 1rem; }
+    nav { display: flex; gap: 1rem; border-bottom: 1px solid var(--muted); padding-bottom: .5rem; margin-bottom: 1rem; }
+    nav a { text-decoration: none; font-weight: 600; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #8884; vertical-align: middle; }
+    form.inline { display: inline; }
+    .actions { white-space: nowrap; }
+    .muted { color: var(--muted); }
+    .error { color: var(--err); font-weight: 600; }
+    .ok { color: var(--ok); font-weight: 600; }
+    .badge { padding: 0 .5rem; border-radius: 1rem; border: 1px solid currentColor; font-size: .85em; }
+    .badge.running { color: #b9770e; } .badge.succeeded { color: var(--ok); } .badge.failed { color: var(--err); }
+    fieldset { margin: 1rem 0; } input[type=text] { width: 22rem; max-width: 100%; }
+    textarea { width: 100%; min-height: 60vh; font: 13px/1.4 ui-monospace, monospace; box-sizing: border-box; }
+    pre.log { background: #8881; padding: .75rem; overflow: auto; max-height: 60vh; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">Journals</a>
+    <a href="/builds">Builds</a>
+  </nav>
+  {% block content %}{% endblock %}
+</body>
+</html>

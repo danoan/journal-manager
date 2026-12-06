@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Build #{{ run.id }}</h1>
+{% include "_run.html" %}
+<p><a href="/builds">All builds</a></p>
+{% endblock %}

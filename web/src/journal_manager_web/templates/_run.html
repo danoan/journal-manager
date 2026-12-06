@@ -1,0 +1,9 @@
+<div id="run"{% if not run.finished %} hx-get="/builds/{{ run.id }}/status" hx-trigger="every 1s" hx-swap="outerHTML"{% endif %}>
+  <p>
+    {{ run.label }} &middot; <span class="badge {{ run.status }}">{{ run.status }}</span>
+    {% if run.status == "failed" %}
+    <form class="inline" method="post" action="/builds/{{ run.id }}/retry"><button>Retry</button></form>
+    {% endif %}
+  </p>
+  <pre class="log">{{ run.log() or "(no output yet)" }}</pre>
+</div>

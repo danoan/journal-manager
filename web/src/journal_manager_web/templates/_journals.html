@@ -1,0 +1,30 @@
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if notice %}<p class="ok">{{ notice }}{% if run_id %} <a href="/builds/{{ run_id }}">build #{{ run_id }}</a>{% endif %}</p>{% endif %}
+{% if not journals %}
+<p class="muted">There is no journal registered yet.</p>
+{% else %}
+<table>
+  <tr><th>Title</th><th>Name</th><th>Status</th><th>Location</th><th></th></tr>
+  {% for j in journals %}
+  <tr>
+    <td>{{ j.title }}</td>
+    <td>{{ j.name }}</td>
+    <td>{{ "active" if j.active else "inactive" }}</td>
+    <td class="muted">{{ j.location_folder }}</td>
+    <td class="actions">
+      <a href="/journals/{{ j.name | urlencode }}/mkdocs">mkdocs.yml</a>
+      {% if j.active %}
+      <form class="inline" method="post" action="/builds">
+        <input type="hidden" name="journal" value="{{ j.name }}">
+        <button>Build</button>
+      </form>
+      {% endif %}
+      <button hx-post="/journals/{{ j.name | urlencode }}/{{ 'deactivate' if j.active else 'activate' }}"
+              hx-target="#journals" hx-swap="innerHTML">
+        {{ "Deactivate" if j.active else "Activate" }}
+      </button>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
