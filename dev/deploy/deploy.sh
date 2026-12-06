@@ -11,6 +11,9 @@ set -euo pipefail
 #   DEPLOY_SCRIPT    path of the service's scripts/deploy.sh on the server
 # Optional environment:
 #   SSH_PORT         default 22
+#   SKIP_UPLOAD      set to 1 to skip the package upload. Use it when the
+#                    service builds journal-manager from source
+#                    (JM_INSTALL_FROM=source in its .env).
 #
 # Bumping the version in pyproject.toml and tagging the release are manual.
 # The service picks up the new version through JM_VERSION / JM_REF in its .env.
@@ -29,7 +32,7 @@ pushd "${PROJECT_PATH}" >/dev/null
 
 source .venv/bin/activate
 
-if [[ "${DEPLOY_ACTION}" = "start" ]]; then
+if [[ "${DEPLOY_ACTION}" = "start" && "${SKIP_UPLOAD:-0}" != "1" ]]; then
     : "${PIP_UPLOAD_URL:?PIP_UPLOAD_URL is required}"
     command -v twine >/dev/null || { echo "twine is not installed in .venv (pip install twine)."; exit 1; }
 
