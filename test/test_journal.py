@@ -1,5 +1,5 @@
 from danoan.journal_manager.cli.commands import journal_commands as jm
-from danoan.journal_manager.core import api, model
+from danoan.journal_manager.core import api, exceptions, model
 
 from danoan.journal_manager.cli.commands.template_commands.register import (
     register as register_template,
@@ -22,6 +22,15 @@ def __create_template__(tmp_path, template_name):
 
 
 class TestRegister:
+    def test_register_duplicate_name_raises(self, f_setup_init, tmp_path):
+        location_folder = tmp_path.joinpath("journal").expanduser()
+        location_folder.mkdir()
+        jm.register.register(location_folder, "My Journal")
+
+        with pytest.raises(exceptions.DuplicateJournalName) as ex:
+            jm.register.register(location_folder, "My Journal")
+        assert ex.value.name == "my-journal"
+
     def test_register_deregister_journal(self, f_setup_init, tmp_path):
         # Register
         first_location_folder = tmp_path.joinpath("first-journal").expanduser()

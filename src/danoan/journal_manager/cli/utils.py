@@ -59,14 +59,14 @@ def ensure_journal_name_is_unique(
     journal_data_file: model.JournalDataList, journal_name: str
 ):
     """
-    Exit application if journal name exist already.
+    Check that no registered journal has the given name.
+
+    Raises:
+        DuplicateJournalName if a journal with the same name is registered.
     """
     for entry in journal_data_file.list_of_journal_data:
         if entry.name == journal_name:
-            print(
-                f"A journal with name {journal_name} is registered already. Please, choose a different name."
-            )
-            exit(1)
+            raise exceptions.DuplicateJournalName(journal_name)
 
 
 def peek_is_empty(iterator: Iterator[Any]) -> Tuple[bool, Iterator[Any]]:

@@ -19,6 +19,7 @@ def register(location_folder: Path, journal_title: str):
         journal_title: The title of the journal.
     Raises:
         InvalidLocation if the given location folder does not exist.
+        DuplicateJournalName if a journal with the same name is registered already.
     """
     journal_data_file = api.get_journal_data_file()
 
@@ -57,6 +58,11 @@ def __register__(
         print(
             f"The given directory: {ex.locations} does not exist. Please specify an existing directory."
         )
+    except exceptions.DuplicateJournalName as ex:
+        print(
+            f"A journal with name {ex.name} is registered already. Please, choose a different name."
+        )
+        exit(1)
 
 
 def get_parser(subparser_action=None):

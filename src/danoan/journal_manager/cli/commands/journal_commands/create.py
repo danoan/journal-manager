@@ -94,6 +94,7 @@ def create(
         InvalidName if the mkdocs_template_name is not registered.
         InvalidTemplate if the registered template does not have a mkdocs.tpl.yml file.
         InvalidLocation if the journal_location_folder is an existent directory.
+        DuplicateJournalName if a journal with the same name is registered already.
     Important:
         If the journal exist already it will be overwrite.
     """
@@ -148,6 +149,11 @@ def __create__(
 
     try:
         create(journal_title, journal_location_folder, mkdocs_template_name)
+    except exceptions.DuplicateJournalName as ex:
+        print(
+            f"A journal with name {ex.name} is registered already. Please, choose a different name."
+        )
+        exit(1)
     except exceptions.InvalidName:
         print(
             f"The template {mkdocs_template_name} does not exist. Please enter an existent template name"
