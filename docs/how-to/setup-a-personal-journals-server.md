@@ -25,63 +25,67 @@ We are going to create two docker services (`journals-http-server` and
 
 ![Docker Services](/assets/figures/docker-architecture-v1.0.svg)
 
-Below we define the `Dockerfile` for the `journal-manager-image`. It is based 
-on the lightweight `alpine` unix distribution.
+The image definition ships with the journal-manager repository, in the `docker/` 
+folder (`docker/Dockerfile`, the nodejs `docker/http-server` and the helper scripts in
+`docker/scripts`). The build context is the repository root, so the
+`templates/quick-notes` template is reused from the repository itself. Below is the
+`Dockerfile` for the `journal-manager-image`. It is based on the lightweight `alpine` 
+unix distribution.
 
 ```Dockerfile
-FROM alpine:3.14
+FROM alpine:3.22.1
 
 RUN apk add --update --no-cache \
-bash \
-python3 \
-py3-pip \
-nodejs \
-npm \
-entr \
-gcc \
-python3-dev \
-musl-dev
+    bash python3 py3-pip nodejs npm entr gcc python3-dev pipx musl-dev
 
 WORKDIR /journals
 
-COPY scripts/init-stage/install-journal-manager /journals/scripts/init-stage/install-journal-manager
-
-COPY templates /journals/templates-temp/
+RUN python -m venv venv
+ENV PATH="/journals/venv/bin:${PATH}"
 ENV JOURNAL_MANAGER_CONFIG_FOLDER="/journals/.config/journal-manager"
+
+ARG JM_VERSION
+ARG PIP_INDEX_URL
+ARG PIP_TRUSTED_HOST
+COPY docker/scripts/init-stage/install-journal-manager /journals/scripts/init-stage/install-journal-manager
+COPY templates/quick-notes /journals/templates-temp/quick-notes
 RUN /journals/scripts/init-stage/install-journal-manager/install-journal-manager.sh
 
-
-COPY http-server/ /journals/http-server/
+COPY docker/http-server/package.json /journals/http-server/package.json
 RUN cd http-server && npm install
+COPY docker/http-server/ /journals/http-server/
 
-COPY scripts/execution-stage /journals/scripts/execution-stage
-
+COPY docker/scripts/execution-stage /journals/scripts/execution-stage
 
 # Fix file watcher on Mac (see: https://github.com/eradman/entr/issues/3)
-ENV ENTR_INOTIFY_WORKAROUND 1 
+ENV ENTR_INOTIFY_WORKAROUND=1
 
-# ENTRYPOINT ["scripts/execution-stage/monitor-files/monitor-files.sh"]
 ENTRYPOINT ["scripts/execution-stage/start-script/start-script.sh"]
 ```
 
-Notice that we have one active and one commented **entrypoint**. Each **entrypoint** will
-define a service that we will setup in a `docker-compose.yml`. Before that, let us 
+The image installs `journal-manager` from a pip index, selected with the build arguments
+`JM_VERSION`, `PIP_INDEX_URL` and `PIP_TRUSTED_HOST` (optional). The public PyPI is 
+always added as an extra index so that the dependencies are resolved. The default 
+**entrypoint** starts the http-server. The file-monitor service overrides it in the 
+`docker-compose.yml` that we will setup later. Before that, let us 
 define some of the helper scripts.
 
 
 ```bash 
 #! /usr/bin/env bash
 #file: install-journal-manager.sh
+set -euo pipefail
 
-SCRIPT_PATH="$( cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_PATH="${SCRIPT_PATH%install-journal-manager*}install-journal-manager"
+PIP_ARGS=(--index-url "${PIP_INDEX_URL}" --extra-index-url "https://pypi.org/simple")
+if [[ -n "${PIP_TRUSTED_HOST:-}" ]]
+then
+    PIP_ARGS+=(--trusted-host "${PIP_TRUSTED_HOST}")
+fi
 
-INPUT_FOLDER="${SCRIPT_PATH}/input"
-OUTPUT_FOLDER="${SCRIPT_PATH}/output"
-mkdir -p "${OUTPUT_FOLDER}"
+pip install "${PIP_ARGS[@]}" "journal-manager==${JM_VERSION}"
 
-journal-manager setup init --default-journal-folder "/journals/journals-files" --default-template-folder "/journals/templates"
-journal-manager template register quick-notes "/journals/templates-temp/quick-notes"
+jm setup init --default-journal-folder "/journals/journals-files" --default-template-folder "/journals/templates" --default-text-editor "vim"
+jm template register quick-notes "/journals/templates-temp/quick-notes"
 rm -rf "/journals/templates-temp"
 ``` 
 
@@ -117,10 +121,10 @@ do
 done
 ```
 
-We are not going to show all the files defined in the project, but you can clone its dedicated git repository: 
-[journal-manager-server](https://github.com/danoan/journal-manager-server) and modify them at your convenience.
-There you are going to find a nodejs `http-server` that implements the quick-notes API and the remaining helper 
-scripts.
+We are not going to show all the files defined in the project, but you can find them in the `docker/`
+folder of the [journal-manager](https://github.com/danoan/journal-manager) repository and modify them at
+your convenience. There you are going to find a nodejs `http-server` that implements the quick-notes API 
+and the remaining helper scripts.
 
 The last essential file is the `docker-composer.yml`.
 
@@ -129,7 +133,11 @@ version: "3.9"
 services:
   journals-file-monitor:
     build: 
-      context: journal-manager-service/image
+      context: https://github.com/danoan/journal-manager.git#v1.3
+      dockerfile: docker/Dockerfile
+      args:
+        JM_VERSION: "1.3"
+        PIP_INDEX_URL: https://my-pypi-index.com/simple
     container_name: journals-file-monitor 
     volumes:
       - type: bind
@@ -147,7 +155,11 @@ services:
       - "journals"
   journals:
     build: 
-      context: journal-manager-service/image
+      context: https://github.com/danoan/journal-manager.git#v1.3
+      dockerfile: docker/Dockerfile
+      args:
+        JM_VERSION: "1.3"
+        PIP_INDEX_URL: https://my-pypi-index.com/simple
     container_name: journals 
     ports:
       - "1234:80"

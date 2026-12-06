@@ -9,4 +9,5 @@ docs/_build
 docs/Makefile
 docs/make.bat
 docs/reference
+dev/extract-sdist/output
 

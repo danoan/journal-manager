@@ -1,0 +1,9 @@
+.git
+.venv
+.mypy_cache
+.coverage
+test-site
+docs
+dev
+test
+docker/http-server/node_modules
