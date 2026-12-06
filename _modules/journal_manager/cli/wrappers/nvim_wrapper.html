@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>journal_manager.cli.wrappers.nvim_wrapper &mdash; Journal Manager 1.2 documentation</title>
+  <title>journal_manager.cli.wrappers.nvim_wrapper &mdash; Journal Manager 1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../_static/css/custom.css?v=a3d76245" />
 
   
       <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../_static/documentation_options.js?v=61243dd2"></script>
+      <script src="../../../../_static/documentation_options.js?v=c55cb9cb"></script>
       <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../_static/js/theme.js"></script>
@@ -91,16 +91,16 @@
 <a class="viewcode-back" href="../../../../reference/journal_manager.cli.wrappers.nvim_wrapper.html#journal_manager.cli.wrappers.nvim_wrapper.edit_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">edit_file</span><span class="p">(</span>
     <span class="n">filepath</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
-    <span class="n">nvim_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;nvim&quot;</span><span class="p">),</span>
+    <span class="n">nvim_path</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"nvim"</span><span class="p">),</span>
     <span class="n">working_dir</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Interface to open a file in nvim.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">working_dir</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">working_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">filepath</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
 
-    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">nvim_path</span><span class="p">,</span> <span class="s2">&quot;--cmd&quot;</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;cd </span><span class="si">{</span><span class="n">working_dir</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">filepath</span><span class="p">])</span></div>
+    <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">nvim_path</span><span class="p">,</span> <span class="s2">"--cmd"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"cd </span><span class="si">{</span><span class="n">working_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">filepath</span><span class="p">])</span></div>
 
 </pre></div>
 

@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>journal_manager.cli.commands.journal_commands.deregister &mdash; Journal Manager 1.2 documentation</title>
+  <title>journal_manager.cli.commands.journal_commands.deregister &mdash; Journal Manager 1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=a3d76245" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=61243dd2"></script>
+      <script src="../../../../../_static/documentation_options.js?v=c55cb9cb"></script>
       <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -95,7 +95,7 @@
 <div class="viewcode-block" id="deregister">
 <a class="viewcode-back" href="../../../../../reference/journal_manager.cli.commands.journal_commands.deregister.html#journal_manager.cli.commands.journal_commands.deregister.deregister">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">deregister</span><span class="p">(</span><span class="n">journal_names</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Deregister a journal from the list of registered journals.</span>
 
 <span class="sd">    This action will unlist the journal from the list of</span>
@@ -108,7 +108,7 @@
 <span class="sd">        journal_names: A list of journal names to be deregistered.</span>
 <span class="sd">    Raises:</span>
 <span class="sd">        InvalidName if one or more journal names are not present in the list of registered journals.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">journal_data_file</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">get_journal_data_file</span><span class="p">()</span>
 
     <span class="n">not_found_journal_names</span> <span class="o">=</span> <span class="p">[]</span>
@@ -123,7 +123,7 @@
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">not_found_journal_names</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">InvalidName</span><span class="p">(</span><span class="n">not_found_journal_names</span><span class="p">)</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">get_configuration_file</span><span class="p">()</span><span class="o">.</span><span class="n">journal_data_filepath</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">get_configuration_file</span><span class="p">()</span><span class="o">.</span><span class="n">journal_data_filepath</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">journal_data_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
 
@@ -137,16 +137,16 @@
         <span class="n">deregister</span><span class="p">(</span><span class="n">journal_names</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">InvalidName</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;The journal names: </span><span class="si">{</span><span class="n">ex</span><span class="o">.</span><span class="n">names</span><span class="si">}</span><span class="s2"> are not present in the list of registered journals. Any deregister was done.&quot;</span>
+            <span class="sa">f</span><span class="s2">"The journal names: </span><span class="si">{</span><span class="n">ex</span><span class="o">.</span><span class="n">names</span><span class="si">}</span><span class="s2"> are not present in the list of registered journals. Any deregister was done."</span>
         <span class="p">)</span>
 
 
 <div class="viewcode-block" id="get_parser">
 <a class="viewcode-back" href="../../../../../reference/journal_manager.cli.commands.journal_commands.deregister.html#journal_manager.cli.commands.journal_commands.deregister.get_parser">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_parser</span><span class="p">(</span><span class="n">subparser_action</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="n">command_name</span> <span class="o">=</span> <span class="s2">&quot;deregister&quot;</span>
-    <span class="n">command_description</span> <span class="o">=</span> <span class="n">deregister</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">if</span> <span class="n">deregister</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
-    <span class="n">command_help</span> <span class="o">=</span> <span class="n">command_description</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">command_name</span> <span class="o">=</span> <span class="s2">"deregister"</span>
+    <span class="n">command_description</span> <span class="o">=</span> <span class="n">deregister</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">if</span> <span class="n">deregister</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">command_help</span> <span class="o">=</span> <span class="n">command_description</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="n">parser</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">subparser_action</span><span class="p">:</span>
@@ -154,7 +154,7 @@
             <span class="n">command_name</span><span class="p">,</span>
             <span class="n">description</span><span class="o">=</span><span class="n">command_description</span><span class="p">,</span>
             <span class="n">help</span><span class="o">=</span><span class="n">command_help</span><span class="p">,</span>
-            <span class="n">aliases</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;d&quot;</span><span class="p">],</span>
+            <span class="n">aliases</span><span class="o">=</span><span class="p">[</span><span class="s2">"d"</span><span class="p">],</span>
             <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
@@ -165,10 +165,10 @@
         <span class="p">)</span>
 
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;journal_names&quot;</span><span class="p">,</span>
-        <span class="n">action</span><span class="o">=</span><span class="s2">&quot;extend&quot;</span><span class="p">,</span>
-        <span class="n">nargs</span><span class="o">=</span><span class="s2">&quot;+&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Name of the journal to be deregistered&quot;</span><span class="p">,</span>
+        <span class="s2">"journal_names"</span><span class="p">,</span>
+        <span class="n">action</span><span class="o">=</span><span class="s2">"extend"</span><span class="p">,</span>
+        <span class="n">nargs</span><span class="o">=</span><span class="s2">"+"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Name of the journal to be deregistered"</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">set_defaults</span><span class="p">(</span><span class="n">subcommand_help</span><span class="o">=</span><span class="n">parser</span><span class="o">.</span><span class="n">print_help</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">__deregister__</span><span class="p">)</span>
 

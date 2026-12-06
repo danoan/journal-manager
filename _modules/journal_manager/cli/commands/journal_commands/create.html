@@ -5,15 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>journal_manager.cli.commands.journal_commands.create &mdash; Journal Manager 1.2 documentation</title>
+  <title>journal_manager.cli.commands.journal_commands.create &mdash; Journal Manager 1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../../../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../../../../../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../../../../../_static/css/custom.css?v=a3d76245" />
 
   
       <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
       <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../../../../../_static/documentation_options.js?v=61243dd2"></script>
+      <script src="../../../../../_static/documentation_options.js?v=c55cb9cb"></script>
       <script src="../../../../../_static/doctools.js?v=9bcbadda"></script>
       <script src="../../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../../../../_static/js/theme.js"></script>
@@ -102,18 +102,18 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">__create_mkdocs_from_template__</span><span class="p">(</span>
     <span class="n">journal_data</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">JournalData</span><span class="p">,</span> <span class="n">template</span><span class="p">:</span> <span class="n">Template</span>
 <span class="p">):</span>
-    <span class="n">journal_docs_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">journal_data</span><span class="o">.</span><span class="n">location_folder</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;docs&quot;</span><span class="p">)</span>
+    <span class="n">journal_docs_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">journal_data</span><span class="o">.</span><span class="n">location_folder</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"docs"</span><span class="p">)</span>
     <span class="n">journal_docs_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
 
     <span class="n">journal_configuration_file</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">journal_data</span><span class="o">.</span><span class="n">location_folder</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span>
-        <span class="s2">&quot;mkdocs.yml&quot;</span>
+        <span class="s2">"mkdocs.yml"</span>
     <span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">journal_configuration_file</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">render</span><span class="p">({</span><span class="s2">&quot;journal&quot;</span><span class="p">:</span> <span class="n">journal_data</span><span class="p">}))</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">journal_configuration_file</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">template</span><span class="o">.</span><span class="n">render</span><span class="p">({</span><span class="s2">"journal"</span><span class="p">:</span> <span class="n">journal_data</span><span class="p">}))</span>
 
-    <span class="n">journal_index</span> <span class="o">=</span> <span class="n">journal_docs_folder</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;index.md&quot;</span><span class="p">)</span>
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">journal_index</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;# </span><span class="si">{</span><span class="n">journal_data</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">journal_index</span> <span class="o">=</span> <span class="n">journal_docs_folder</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"index.md"</span><span class="p">)</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">journal_index</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">"# </span><span class="si">{</span><span class="n">journal_data</span><span class="o">.</span><span class="n">title</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">__create_mkdocs_from_template_name__</span><span class="p">(</span>
@@ -138,14 +138,14 @@
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">api</span><span class="o">.</span><span class="n">is_valid_template_path</span><span class="p">(</span><span class="n">journal_location_path</span><span class="p">):</span>
         <span class="k">raise</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">InvalidTemplate</span><span class="p">(</span>
-            <span class="n">msg</span><span class="o">=</span><span class="s2">&quot;The journal template does not have a mkdocs.tpl.yml.&quot;</span>
+            <span class="n">msg</span><span class="o">=</span><span class="s2">"The journal template does not have a mkdocs.tpl.yml."</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">mkdocs_template_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">journal_location_path</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span>
-            <span class="s2">&quot;mkdocs.tpl.yml&quot;</span>
+            <span class="s2">"mkdocs.tpl.yml"</span>
         <span class="p">)</span>
         <span class="n">env</span> <span class="o">=</span> <span class="n">Environment</span><span class="p">(</span><span class="n">loader</span><span class="o">=</span><span class="n">FileSystemLoader</span><span class="p">(</span><span class="n">journal_location_path</span><span class="p">))</span>
-        <span class="n">template</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">get_template</span><span class="p">(</span><span class="s2">&quot;mkdocs.tpl.yml&quot;</span><span class="p">)</span>
+        <span class="n">template</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">get_template</span><span class="p">(</span><span class="s2">"mkdocs.tpl.yml"</span><span class="p">)</span>
         <span class="n">__create_mkdocs_from_template__</span><span class="p">(</span><span class="n">journal_data</span><span class="p">,</span> <span class="n">template</span><span class="p">)</span>
         <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">mkdocs_template_path</span><span class="p">)</span>
 
@@ -160,7 +160,7 @@
     <span class="n">journal_location_folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
     <span class="n">mkdocs_template_name</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Creates a mkdocs journal file structure.</span>
 
 <span class="sd">    If the JOURNAL_LOCATION_FOLDER is not given, it uses the default_journal_folder defined</span>
@@ -182,7 +182,7 @@
 <span class="sd">        InvalidLocation if the journal_location_folder is an existent directory.</span>
 <span class="sd">    Important:</span>
 <span class="sd">        If the journal exist already it will be overwrite.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">config_file</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">get_configuration_file</span><span class="p">()</span>
 
     <span class="n">journal_name</span> <span class="o">=</span> <span class="n">utils</span><span class="o">.</span><span class="n">journal_name_from_title</span><span class="p">(</span><span class="n">journal_title</span><span class="p">)</span>
@@ -213,7 +213,7 @@
         <span class="n">journal_location</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">mkdocs_wrapper</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">journal_location</span><span class="p">)</span>
 
-    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">config_file</span><span class="o">.</span><span class="n">journal_data_filepath</span><span class="p">,</span> <span class="s2">&quot;w&quot;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">config_file</span><span class="o">.</span><span class="n">journal_data_filepath</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
         <span class="n">journal_data_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">f</span><span class="p">)</span></div>
 
 
@@ -237,25 +237,25 @@
         <span class="n">create</span><span class="p">(</span><span class="n">journal_title</span><span class="p">,</span> <span class="n">journal_location_folder</span><span class="p">,</span> <span class="n">mkdocs_template_name</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">InvalidName</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;The template </span><span class="si">{</span><span class="n">mkdocs_template_name</span><span class="si">}</span><span class="s2"> does not exist. Please enter an existent template name&quot;</span>
+            <span class="sa">f</span><span class="s2">"The template </span><span class="si">{</span><span class="n">mkdocs_template_name</span><span class="si">}</span><span class="s2"> does not exist. Please enter an existent template name"</span>
         <span class="p">)</span>
         <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">InvalidLocation</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;The journal location </span><span class="si">{</span><span class="n">journal_location_folder</span><span class="si">}</span><span class="s2"> exists already. Exiting.&quot;</span>
+            <span class="sa">f</span><span class="s2">"The journal location </span><span class="si">{</span><span class="n">journal_location_folder</span><span class="si">}</span><span class="s2"> exists already. Exiting."</span>
         <span class="p">)</span>
         <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">exceptions</span><span class="o">.</span><span class="n">InvalidTemplate</span> <span class="k">as</span> <span class="n">ex</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">ex</span><span class="o">.</span><span class="n">msg</span><span class="si">}</span><span class="s2">. Exiting.&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">ex</span><span class="o">.</span><span class="n">msg</span><span class="si">}</span><span class="s2">. Exiting."</span><span class="p">)</span>
         <span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="get_parser">
 <a class="viewcode-back" href="../../../../../reference/journal_manager.cli.commands.journal_commands.create.html#journal_manager.cli.commands.journal_commands.create.get_parser">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_parser</span><span class="p">(</span><span class="n">subparser_action</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-    <span class="n">command_name</span> <span class="o">=</span> <span class="s2">&quot;create&quot;</span>
-    <span class="n">command_description</span> <span class="o">=</span> <span class="n">create</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">if</span> <span class="n">create</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
-    <span class="n">command_help</span> <span class="o">=</span> <span class="n">command_description</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">command_name</span> <span class="o">=</span> <span class="s2">"create"</span>
+    <span class="n">command_description</span> <span class="o">=</span> <span class="n">create</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">if</span> <span class="n">create</span><span class="o">.</span><span class="vm">__doc__</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">command_help</span> <span class="o">=</span> <span class="n">command_description</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
     <span class="n">parser</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">subparser_action</span><span class="p">:</span>
@@ -263,7 +263,7 @@
             <span class="n">command_name</span><span class="p">,</span>
             <span class="n">description</span><span class="o">=</span><span class="n">command_description</span><span class="p">,</span>
             <span class="n">help</span><span class="o">=</span><span class="n">command_help</span><span class="p">,</span>
-            <span class="n">aliases</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;c&quot;</span><span class="p">],</span>
+            <span class="n">aliases</span><span class="o">=</span><span class="p">[</span><span class="s2">"c"</span><span class="p">],</span>
             <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span><span class="p">,</span>
         <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
@@ -273,17 +273,17 @@
             <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;journal_title&quot;</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Journal title.&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"journal_title"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Journal title."</span><span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--journal-folder&quot;</span><span class="p">,</span>
-        <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;journal_location_folder&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Location where the journal folder will be stored. If empty, the default location is chosen.&quot;</span><span class="p">,</span>
+        <span class="s2">"--journal-folder"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">"journal_location_folder"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Location where the journal folder will be stored. If empty, the default location is chosen."</span><span class="p">,</span>
         <span class="nb">type</span><span class="o">=</span><span class="n">Path</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-        <span class="s2">&quot;--template-name&quot;</span><span class="p">,</span>
-        <span class="n">dest</span><span class="o">=</span><span class="s2">&quot;mkdocs_template_name&quot;</span><span class="p">,</span>
-        <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Template for a mkdocs configuration file. Templates are registered via the setup subcommand.&quot;</span><span class="p">,</span>
+        <span class="s2">"--template-name"</span><span class="p">,</span>
+        <span class="n">dest</span><span class="o">=</span><span class="s2">"mkdocs_template_name"</span><span class="p">,</span>
+        <span class="n">help</span><span class="o">=</span><span class="s2">"Template for a mkdocs configuration file. Templates are registered via the setup subcommand."</span><span class="p">,</span>
     <span class="p">)</span>
 
     <span class="n">parser</span><span class="o">.</span><span class="n">set_defaults</span><span class="p">(</span><span class="n">subcommand_help</span><span class="o">=</span><span class="n">parser</span><span class="o">.</span><span class="n">print_help</span><span class="p">,</span> <span class="n">func</span><span class="o">=</span><span class="n">__create__</span><span class="p">)</span>

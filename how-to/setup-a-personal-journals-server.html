@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Setup a personal journals server &mdash; Journal Manager 1.2 documentation</title>
+  <title>Setup a personal journals server &mdash; Journal Manager 1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=a3d76245" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=61243dd2"></script>
+      <script src="../_static/documentation_options.js?v=c55cb9cb"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -111,154 +111,166 @@ Setup quick-notes template.</p>
 <code class="docutils literal notranslate"><span class="pre">journals-file-monitor-service</span></code>) instantiated from the same docker image
 (<code class="docutils literal notranslate"><span class="pre">journal-manager-image</span></code>).</p>
 <p><img alt="Docker Services" src="../_images/docker-architecture-v1.0.svg" /></p>
-<p>Below we define the <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> for the <code class="docutils literal notranslate"><span class="pre">journal-manager-image</span></code>. It is based
-on the lightweight <code class="docutils literal notranslate"><span class="pre">alpine</span></code> unix distribution.</p>
-<div class="highlight-Dockerfile notranslate"><div class="highlight"><pre><span></span><span class="k">FROM</span><span class="w"> </span><span class="s">alpine:3.14</span>
+<p>The image definition ships with the journal-manager repository, in the <code class="docutils literal notranslate"><span class="pre">docker/</span></code>
+folder (<code class="docutils literal notranslate"><span class="pre">docker/Dockerfile</span></code>, the nodejs <code class="docutils literal notranslate"><span class="pre">docker/http-server</span></code> and the helper scripts in
+<code class="docutils literal notranslate"><span class="pre">docker/scripts</span></code>). The build context is the repository root, so the
+<code class="docutils literal notranslate"><span class="pre">templates/quick-notes</span></code> template is reused from the repository itself. Below is the
+<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> for the <code class="docutils literal notranslate"><span class="pre">journal-manager-image</span></code>. It is based on the lightweight <code class="docutils literal notranslate"><span class="pre">alpine</span></code>
+unix distribution.</p>
+<div class="highlight-Dockerfile notranslate"><div class="highlight"><pre><span></span><span class="k">FROM</span><span class="w"> </span><span class="s">alpine:3.22.1</span>
 
 <span class="k">RUN</span><span class="w"> </span>apk<span class="w"> </span>add<span class="w"> </span>--update<span class="w"> </span>--no-cache<span class="w"> </span><span class="se">\</span>
-bash<span class="w"> </span><span class="se">\</span>
-python3<span class="w"> </span><span class="se">\</span>
-py3-pip<span class="w"> </span><span class="se">\</span>
-nodejs<span class="w"> </span><span class="se">\</span>
-npm<span class="w"> </span><span class="se">\</span>
-entr<span class="w"> </span><span class="se">\</span>
-gcc<span class="w"> </span><span class="se">\</span>
-python3-dev<span class="w"> </span><span class="se">\</span>
-musl-dev
+<span class="w">    </span>bash<span class="w"> </span>python3<span class="w"> </span>py3-pip<span class="w"> </span>nodejs<span class="w"> </span>npm<span class="w"> </span>entr<span class="w"> </span>gcc<span class="w"> </span>python3-dev<span class="w"> </span>pipx<span class="w"> </span>musl-dev
 
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/journals</span>
 
-<span class="k">COPY</span><span class="w"> </span>scripts/init-stage/install-journal-manager<span class="w"> </span>/journals/scripts/init-stage/install-journal-manager
+<span class="k">RUN</span><span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+<span class="k">ENV</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/journals/venv/bin:</span><span class="si">${</span><span class="nv">PATH</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">JOURNAL_MANAGER_CONFIG_FOLDER</span><span class="o">=</span><span class="s2">"/journals/.config/journal-manager"</span>
 
-<span class="k">COPY</span><span class="w"> </span>templates<span class="w"> </span>/journals/templates-temp/
-<span class="k">ENV</span><span class="w"> </span><span class="nv">JOURNAL_MANAGER_CONFIG_FOLDER</span><span class="o">=</span><span class="s2">&quot;/journals/.config/journal-manager&quot;</span>
+<span class="k">ARG</span><span class="w"> </span>JM_VERSION
+<span class="k">ARG</span><span class="w"> </span>PIP_INDEX_URL
+<span class="k">ARG</span><span class="w"> </span>PIP_TRUSTED_HOST
+<span class="k">COPY</span><span class="w"> </span>docker/scripts/init-stage/install-journal-manager<span class="w"> </span>/journals/scripts/init-stage/install-journal-manager
+<span class="k">COPY</span><span class="w"> </span>templates/quick-notes<span class="w"> </span>/journals/templates-temp/quick-notes
 <span class="k">RUN</span><span class="w"> </span>/journals/scripts/init-stage/install-journal-manager/install-journal-manager.sh
 
-
-<span class="k">COPY</span><span class="w"> </span>http-server/<span class="w"> </span>/journals/http-server/
+<span class="k">COPY</span><span class="w"> </span>docker/http-server/package.json<span class="w"> </span>/journals/http-server/package.json
 <span class="k">RUN</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>http-server<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>install
+<span class="k">COPY</span><span class="w"> </span>docker/http-server/<span class="w"> </span>/journals/http-server/
 
-<span class="k">COPY</span><span class="w"> </span>scripts/execution-stage<span class="w"> </span>/journals/scripts/execution-stage
-
+<span class="k">COPY</span><span class="w"> </span>docker/scripts/execution-stage<span class="w"> </span>/journals/scripts/execution-stage
 
 <span class="c"># Fix file watcher on Mac (see: https://github.com/eradman/entr/issues/3)</span>
-<span class="k">ENV</span><span class="w"> </span>ENTR_INOTIFY_WORKAROUND<span class="w"> </span><span class="m">1</span><span class="w"> </span>
+<span class="k">ENV</span><span class="w"> </span><span class="nv">ENTR_INOTIFY_WORKAROUND</span><span class="o">=</span><span class="m">1</span>
 
-<span class="c"># ENTRYPOINT [&quot;scripts/execution-stage/monitor-files/monitor-files.sh&quot;]</span>
-<span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;scripts/execution-stage/start-script/start-script.sh&quot;</span><span class="p">]</span>
+<span class="k">ENTRYPOINT</span><span class="w"> </span><span class="p">[</span><span class="s2">"scripts/execution-stage/start-script/start-script.sh"</span><span class="p">]</span>
 </pre></div>
 </div>
-<p>Notice that we have one active and one commented <strong>entrypoint</strong>. Each <strong>entrypoint</strong> will
-define a service that we will setup in a <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code>. Before that, let us
+<p>The image installs <code class="docutils literal notranslate"><span class="pre">journal-manager</span></code> from a pip index, selected with the build arguments
+<code class="docutils literal notranslate"><span class="pre">JM_VERSION</span></code>, <code class="docutils literal notranslate"><span class="pre">PIP_INDEX_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">PIP_TRUSTED_HOST</span></code> (optional). The public PyPI is
+always added as an extra index so that the dependencies are resolved. The default
+<strong>entrypoint</strong> starts the http-server. The file-monitor service overrides it in the
+<code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> that we will setup later. Before that, let us
 define some of the helper scripts.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#! /usr/bin/env bash</span>
 <span class="c1">#file: install-journal-manager.sh</span>
+<span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
 
-<span class="nv">SCRIPT_PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">&quot;</span>
-<span class="nv">PROJECT_PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="p">%install-journal-manager*</span><span class="si">}</span><span class="s2">install-journal-manager&quot;</span>
+<span class="nv">PIP_ARGS</span><span class="o">=(</span>--index-url<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PIP_INDEX_URL</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>--extra-index-url<span class="w"> </span><span class="s2">"https://pypi.org/simple"</span><span class="o">)</span>
+<span class="k">if</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PIP_TRUSTED_HOST</span><span class="k">:-</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">]]</span>
+<span class="k">then</span>
+<span class="w">    </span><span class="nv">PIP_ARGS</span><span class="o">+=(</span>--trusted-host<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PIP_TRUSTED_HOST</span><span class="si">}</span><span class="s2">"</span><span class="o">)</span>
+<span class="k">fi</span>
 
-<span class="nv">INPUT_FOLDER</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="si">}</span><span class="s2">/input&quot;</span>
-<span class="nv">OUTPUT_FOLDER</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="si">}</span><span class="s2">/output&quot;</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">OUTPUT_FOLDER</span><span class="si">}</span><span class="s2">&quot;</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PIP_ARGS</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"journal-manager==</span><span class="si">${</span><span class="nv">JM_VERSION</span><span class="si">}</span><span class="s2">"</span>
 
-journal-manager<span class="w"> </span>setup<span class="w"> </span>init<span class="w"> </span>--default-journal-folder<span class="w"> </span><span class="s2">&quot;/journals/journals-files&quot;</span><span class="w"> </span>--default-template-folder<span class="w"> </span><span class="s2">&quot;/journals/templates&quot;</span>
-journal-manager<span class="w"> </span>template<span class="w"> </span>register<span class="w"> </span>quick-notes<span class="w"> </span><span class="s2">&quot;/journals/templates-temp/quick-notes&quot;</span>
-rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">&quot;/journals/templates-temp&quot;</span>
+jm<span class="w"> </span>setup<span class="w"> </span>init<span class="w"> </span>--default-journal-folder<span class="w"> </span><span class="s2">"/journals/journals-files"</span><span class="w"> </span>--default-template-folder<span class="w"> </span><span class="s2">"/journals/templates"</span><span class="w"> </span>--default-text-editor<span class="w"> </span><span class="s2">"vim"</span>
+jm<span class="w"> </span>template<span class="w"> </span>register<span class="w"> </span>quick-notes<span class="w"> </span><span class="s2">"/journals/templates-temp/quick-notes"</span>
+rm<span class="w"> </span>-rf<span class="w"> </span><span class="s2">"/journals/templates-temp"</span>
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#! /usr/bin/env bash</span>
 <span class="c1">#file: start-script.sh</span>
 
-<span class="nv">SCRIPT_DIR</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">&quot;</span>
-<span class="nv">PROJECT_DIR</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_DIR</span><span class="p">%journals/*</span><span class="si">}</span><span class="s2">journals&quot;</span>
+<span class="nv">SCRIPT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">PROJECT_DIR</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SCRIPT_DIR</span><span class="p">%journals/*</span><span class="si">}</span><span class="s2">journals"</span>
 
-<span class="nb">pushd</span><span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">PROJECT_DIR</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null
-node<span class="w"> </span><span class="s2">&quot;http-server/init.js&quot;</span>
+<span class="nb">pushd</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROJECT_DIR</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null
+node<span class="w"> </span><span class="s2">"http-server/init.js"</span>
 <span class="nb">popd</span><span class="w"> </span>&gt;<span class="w"> </span>/dev/null
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#! /usr/bin/env bash</span>
 <span class="c1">#file: monitor-files.sh</span>
 
-<span class="nv">SCRIPT_PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">&quot;</span><span class="k">)</span><span class="s2">&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">&quot;</span>
-<span class="nv">PROJECT_PATH</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="p">%/journals/*</span><span class="si">}</span><span class="s2">/journals&quot;</span>
+<span class="nv">SCRIPT_PATH</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>dirname<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">PROJECT_PATH</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="p">%/journals/*</span><span class="si">}</span><span class="s2">/journals"</span>
 
-<span class="nv">INPUT_FOLDER</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="si">}</span><span class="s2">/input&quot;</span>
-<span class="nv">OUTPUT_FOLDER</span><span class="o">=</span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="si">}</span><span class="s2">/output&quot;</span>
-mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">OUTPUT_FOLDER</span><span class="si">}</span><span class="s2">&quot;</span>
+<span class="nv">INPUT_FOLDER</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="si">}</span><span class="s2">/input"</span>
+<span class="nv">OUTPUT_FOLDER</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">SCRIPT_PATH</span><span class="si">}</span><span class="s2">/output"</span>
+mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">OUTPUT_FOLDER</span><span class="si">}</span><span class="s2">"</span>
 
 
 <span class="k">while</span><span class="w"> </span><span class="nb">true</span>
 <span class="k">do</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;Directory has changed. Building index page.&quot;</span>
-<span class="w">    </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">PROJECT_PATH</span><span class="si">}</span><span class="s2">/scripts/execution-stage/build-index-page/build-index-page.sh&quot;</span>
-<span class="w">    </span>find<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">PROJECT_PATH</span><span class="si">}</span><span class="s2">/journals-files&quot;</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span>entr<span class="w"> </span>-n<span class="w"> </span>-d<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">PROJECT_PATH</span><span class="si">}</span><span class="s2">/scripts/execution-stage/rebuild-modified-journals/rebuild-modified-journals.sh&quot;</span><span class="w"> </span>/_
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Directory has changed. Building index page."</span>
+<span class="w">    </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROJECT_PATH</span><span class="si">}</span><span class="s2">/scripts/execution-stage/build-index-page/build-index-page.sh"</span>
+<span class="w">    </span>find<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROJECT_PATH</span><span class="si">}</span><span class="s2">/journals-files"</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span><span class="p">|</span><span class="w"> </span>entr<span class="w"> </span>-n<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">PROJECT_PATH</span><span class="si">}</span><span class="s2">/scripts/execution-stage/rebuild-modified-journals/rebuild-modified-journals.sh"</span><span class="w"> </span>/_
 <span class="k">done</span>
 </pre></div>
 </div>
-<p>We are not going to show all the files defined in the project, but you can clone its dedicated git repository:
-<a class="reference external" href="https://github.com/danoan/journal-manager-server">journal-manager-server</a> and modify them at your convenience.
-There you are going to find a nodejs <code class="docutils literal notranslate"><span class="pre">http-server</span></code> that implements the quick-notes API and the remaining helper
-scripts.</p>
+<p>We are not going to show all the files defined in the project, but you can find them in the <code class="docutils literal notranslate"><span class="pre">docker/</span></code>
+folder of the <a class="reference external" href="https://github.com/danoan/journal-manager">journal-manager</a> repository and modify them at
+your convenience. There you are going to find a nodejs <code class="docutils literal notranslate"><span class="pre">http-server</span></code> that implements the quick-notes API
+and the remaining helper scripts.</p>
 <p>The last essential file is the <code class="docutils literal notranslate"><span class="pre">docker-composer.yml</span></code>.</p>
-<div class="highlight-yml notranslate"><div class="highlight"><pre><span></span>version: &quot;3.9&quot;
-services:
-  journals-file-monitor:
-    build: 
-      context: journal-manager-service/image
-    container_name: journals-file-monitor 
-    volumes:
-      - type: bind
-        source: my-journals-files
-        target: /journals/journals-files/
-      - type: bind
-        source: my-journals-site
-        target: /journals/site/
-      - type: volume
-        source: journals-config
-        target: /journals/.config
-    entrypoint:
-      - &quot;scripts/execution-stage/monitor-files/monitor-files.sh&quot;
-    depends_on:
-      - &quot;journals&quot;
-  journals:
-    build: 
-      context: journal-manager-service/image
-    container_name: journals 
-    ports:
-      - &quot;1234:80&quot;
-    volumes:
-      - type: bind
-        source: my-journals-files
-        target: /journals/journals-files/
-      - type: bind
-        source: my-journals-site
-        target: /journals/site/
-      - type: volume
-        source: journals-config
-        target: /journals/.config
-    labels:
-      - &quot;traefik.enable=true&quot;
-      - &quot;traefik.http.routers.journals.rule=Host(`my-domain.com`)&quot;
-      - &quot;traefik.http.routers.journals.entrypoints=web&quot;
-      - &quot;traefik.http.services.journals.loadbalancer.server.port=80&quot;
-    depends_on:
-      - &quot;traefik&quot;
-  traefik:
-    image: traefik:v2.6
-    container_name: traefik
-    command:
-      - &quot;--api.insecure=true&quot;
-      - &quot;--providers.docker=true&quot;
-      - &quot;--providers.docker.exposedbydefault=false&quot;
-      - &quot;--entrypoints.web.address=:80&quot;
-    restart: unless-stopped
-    ports:
-      - &quot;80:80&quot;
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-volumes:
-  journals-config:
+<div class="highlight-yml notranslate"><div class="highlight"><pre><span></span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="s">"3.9"</span>
+<span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">journals-file-monitor</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span>
+<span class="w">      </span><span class="nt">context</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/danoan/journal-manager.git#v1.3</span>
+<span class="w">      </span><span class="nt">dockerfile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker/Dockerfile</span>
+<span class="w">      </span><span class="nt">args</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">JM_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">"1.3"</span>
+<span class="w">        </span><span class="nt">PIP_INDEX_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://my-pypi-index.com/simple</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">journals-file-monitor</span><span class="w"> </span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bind</span>
+<span class="w">        </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-journals-files</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/journals/journals-files/</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bind</span>
+<span class="w">        </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-journals-site</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/journals/site/</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volume</span>
+<span class="w">        </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">journals-config</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/journals/.config</span>
+<span class="w">    </span><span class="nt">entrypoint</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"scripts/execution-stage/monitor-files/monitor-files.sh"</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"journals"</span>
+<span class="w">  </span><span class="nt">journals</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span>
+<span class="w">      </span><span class="nt">context</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/danoan/journal-manager.git#v1.3</span>
+<span class="w">      </span><span class="nt">dockerfile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">docker/Dockerfile</span>
+<span class="w">      </span><span class="nt">args</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">JM_VERSION</span><span class="p">:</span><span class="w"> </span><span class="s">"1.3"</span>
+<span class="w">        </span><span class="nt">PIP_INDEX_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://my-pypi-index.com/simple</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">journals</span><span class="w"> </span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"1234:80"</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bind</span>
+<span class="w">        </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-journals-files</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/journals/journals-files/</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bind</span>
+<span class="w">        </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">my-journals-site</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/journals/site/</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">volume</span>
+<span class="w">        </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">journals-config</span>
+<span class="w">        </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/journals/.config</span>
+<span class="w">    </span><span class="nt">labels</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"traefik.enable=true"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"traefik.http.routers.journals.rule=Host(`my-domain.com`)"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"traefik.http.routers.journals.entrypoints=web"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"traefik.http.services.journals.loadbalancer.server.port=80"</span>
+<span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"traefik"</span>
+<span class="w">  </span><span class="nt">traefik</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik:v2.6</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">traefik</span>
+<span class="w">    </span><span class="nt">command</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--api.insecure=true"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--providers.docker=true"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--providers.docker.exposedbydefault=false"</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"--entrypoints.web.address=:80"</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"80:80"</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/var/run/docker.sock:/var/run/docker.sock</span>
+<span class="nt">volumes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">journals-config</span><span class="p">:</span>
 </pre></div>
 </div>
 </section>

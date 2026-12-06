@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Getting started with journal-manager &mdash; Journal Manager 1.2 documentation</title>
+  <title>Getting started with journal-manager &mdash; Journal Manager 1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=a3d76245" />
 
   
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=61243dd2"></script>
+      <script src="_static/documentation_options.js?v=c55cb9cb"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -119,7 +119,7 @@ $<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </sp
 <section id="setup">
 <h2>Setup<a class="headerlink" href="#setup" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Setup environment variable (e.g. in ~/.bashrc)</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">JOURNAL_MANAGER_CONFIG_FOLDER</span><span class="o">=</span><span class="s2">&quot;~/.config/journal-manager&quot;</span><span class="w"> </span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">JOURNAL_MANAGER_CONFIG_FOLDER</span><span class="o">=</span><span class="s2">"~/.config/journal-manager"</span><span class="w"> </span>
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="err">$</span> <span class="n">jm</span> <span class="n">setup</span> <span class="n">init</span>
@@ -138,7 +138,7 @@ $<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </sp
 <h2>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h2>
 <section id="create-and-edit-journals">
 <h3>Create and edit journals<a class="headerlink" href="#create-and-edit-journals" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;nlp&quot;</span><span class="w"> </span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">"nlp"</span><span class="w"> </span>
 $<span class="w"> </span>jm<span class="w"> </span>journal
 nlp:/home/my-user/.config/journal-manager/journals/nlp
 $<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>edit<span class="w"> </span>nlp
@@ -147,10 +147,10 @@ $<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </spa
 </section>
 <section id="create-journal-manager-template">
 <h3>Create journal-manager template<a class="headerlink" href="#create-journal-manager-template" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>template<span class="w"> </span>register<span class="w"> </span><span class="s2">&quot;with-latex&quot;</span><span class="w"> </span><span class="s2">&quot;~/my-journal-manager-templates/with-latex&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>template<span class="w"> </span>register<span class="w"> </span><span class="s2">"with-latex"</span><span class="w"> </span><span class="s2">"~/my-journal-manager-templates/with-latex"</span>
 $<span class="w"> </span>jm<span class="w"> </span>template<span class="w"> </span>
 with-latex:/home/my-user/.config/journal-manager/templates/with-latex
-$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;statistics&quot;</span><span class="w"> </span>--template-name<span class="w"> </span><span class="s2">&quot;with-latex&quot;</span>
+$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">"statistics"</span><span class="w"> </span>--template-name<span class="w"> </span><span class="s2">"with-latex"</span>
 $<span class="w"> </span>jm<span class="w"> </span>journal
 nlp:/home/my-user/.config/journal-manager/journals/nlp
 statistics:/home/my-user/.config/journal-manager/journals/statistics
@@ -159,7 +159,7 @@ statistics:/home/my-user/.config/journal-manager/journals/statistics
 </section>
 <section id="build-static-web-page">
 <h3>Build static web page<a class="headerlink" href="#build-static-web-page" title="Link to this heading"></a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>build<span class="w"> </span>--build-location<span class="w"> </span><span class="s2">&quot;~/my-journal-web-page&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>build<span class="w"> </span>--build-location<span class="w"> </span><span class="s2">"~/my-journal-web-page"</span>
 </pre></div>
 </div>
 </section>

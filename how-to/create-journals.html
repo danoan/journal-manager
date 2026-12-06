@@ -6,15 +6,15 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create journals &mdash; Journal Manager 1.2 documentation</title>
+  <title>Create journals &mdash; Journal Manager 1.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
-      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=a3d76245" />
 
   
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=61243dd2"></script>
+      <script src="../_static/documentation_options.js?v=c55cb9cb"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/js/theme.js"></script>
@@ -96,7 +96,7 @@ existing journal.</p>
 <section id="create-a-new-journal">
 <h2>Create a new journal<a class="headerlink" href="#create-a-new-journal" title="Link to this heading"></a></h2>
 <p>Use the command <code class="docutils literal notranslate"><span class="pre">journal</span> <span class="pre">create</span></code> to create a new journal.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;nlp&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">"nlp"</span>
 </pre></div>
 </div>
 <div class="admonition tip">
@@ -106,7 +106,7 @@ existing journal.</p>
 <p>This command it is just a wrap around <code class="docutils literal notranslate"><span class="pre">mkdocs</span> <span class="pre">new</span></code>. The new journal is created
 in the directory given by <code class="docutils literal notranslate"><span class="pre">default_journal_folder</span></code> in the configuration
 file. You can also indicate a new location by passing the parameter <code class="docutils literal notranslate"><span class="pre">--journal-folder</span></code></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;nlp&quot;</span><span class="w"> </span>--journal-folder<span class="w"> </span><span class="s2">&quot;~/my-journals&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>create<span class="w"> </span><span class="s2">"nlp"</span><span class="w"> </span>--journal-folder<span class="w"> </span><span class="s2">"~/my-journals"</span>
 </pre></div>
 </div>
 </section>
@@ -115,46 +115,46 @@ file. You can also indicate a new location by passing the parameter <code class=
 <p>A journal-manager template is a directory containing at least one file:
 <code class="docutils literal notranslate"><span class="pre">mkdocs.tpl.yml</span></code>. This file has the same structure of the <code class="docutils literal notranslate"><span class="pre">mkdocs.yml</span></code> but with
 jinja2 placeholders. Here it is an example:</p>
-<div class="highlight-yml notranslate"><div class="highlight"><pre><span></span>site_name: {{journal.title}}
-theme:
-  name: material
-  custom_dir: overrides
-  features:
-    - search.suggest
-    - search.highlight
+<div class="highlight-yml notranslate"><div class="highlight"><pre><span></span><span class="nt">site_name</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{{</span><span class="nv">journal.title</span><span class="p p-Indicator">}}</span>
+<span class="nt">theme</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">material</span>
+<span class="w">  </span><span class="nt">custom_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">overrides</span>
+<span class="w">  </span><span class="nt">features</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search.suggest</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search.highlight</span>
 
-plugins:
-  - search
-
-
-markdown_extensions:
-  - pymdownx.arithmatex:
-      generic: true
-  - pymdownx.details
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - pymdownx.highlight:
-      anchor_linenums: true
-  - pymdownx.inlinehilite
-  - pymdownx.snippets
-  - pymdownx.superfences
-  - pymdownx.tilde
-  - pymdownx.emoji:
-      emoji_index: !!python/name:materialx.emoji.twemoji
-      emoji_generator: !!python/name:materialx.emoji.to_svg
+<span class="nt">plugins</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
 
 
-extra_javascript:
-  - javascripts/mathjax.js
-  - https://polyfill.io/v3/polyfill.min.js?features=es6
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+<span class="nt">markdown_extensions</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.arithmatex</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">generic</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.details</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.tasklist</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">custom_checkbox</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.highlight</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">anchor_linenums</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.inlinehilite</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.snippets</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.superfences</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pymdownx.tilde</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">pymdownx.emoji</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">emoji_index</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:materialx.emoji.twemoji</span>
+<span class="w">      </span><span class="nt">emoji_generator</span><span class="p">:</span><span class="w"> </span><span class="kt">!!python/name:materialx.emoji.to_svg</span>
+
+
+<span class="nt">extra_javascript</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">javascripts/mathjax.js</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://polyfill.io/v3/polyfill.min.js?features=es6</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js</span>
 </pre></div>
 </div>
 <p>You can set up your template to use a specific MkDocs theme and select the list
 of active plugins. The template can render metadata of the journal such as the
 <code class="docutils literal notranslate"><span class="pre">title</span></code> or its <code class="docutils literal notranslate"><span class="pre">name</span></code>.</p>
 <p>After creating a journal-manager template, you should register it using the <code class="docutils literal notranslate"><span class="pre">template</span> <span class="pre">register</span></code> command.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>template<span class="w"> </span>register<span class="w"> </span><span class="s2">&quot;~/my-template&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>template<span class="w"> </span>register<span class="w"> </span><span class="s2">"~/my-template"</span>
 </pre></div>
 </div>
 <p>Notice that we pass a directory to the <code class="docutils literal notranslate"><span class="pre">template</span> <span class="pre">register</span></code> command. That’s
@@ -176,7 +176,7 @@ by pushing content online. More information can be found in our tutorial:
 <h2>Register an existing journal<a class="headerlink" href="#register-an-existing-journal" title="Link to this heading"></a></h2>
 <p>You may have a MkDocs journal already. To start managing it from
 journal-manager you just need to register it.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>register<span class="w"> </span><span class="s2">&quot;~/my-journal-location&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>jm<span class="w"> </span>journal<span class="w"> </span>register<span class="w"> </span><span class="s2">"~/my-journal-location"</span>
 </pre></div>
 </div>
 <p>If no title is given, the journal will have the title of the folder it contains
