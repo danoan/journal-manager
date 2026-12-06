@@ -21,6 +21,12 @@ RUN /journals/scripts/init-stage/install-journal-manager/install-journal-manager
 # whatever is missing from the mounted folder.
 RUN cp -a /journals/.config /journals/config-defaults
 
+# Web ui. journal-manager is already installed above, so only the web
+# dependencies are fetched (from the default pip index).
+COPY web /journals/web-src
+RUN pip install /journals/web-src
+ENV JOURNAL_MANAGER_WEB_SITE_FOLDER="/journals/site"
+
 COPY docker/http-server/package.json /journals/http-server/package.json
 RUN cd http-server && npm install
 COPY docker/http-server/ /journals/http-server/

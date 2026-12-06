@@ -7,3 +7,6 @@ docs
 dev
 test
 docker/http-server/node_modules
+web/test
+web/**/__pycache__
+web/**/*.egg-info
