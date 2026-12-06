@@ -34,6 +34,11 @@ class InvalidLocation(Exception):
             return self.locations.__iter__()
 
 
+class DuplicateJournalName(Exception):
+    def __init__(self, name: Optional[str] = None):
+        self.name = name
+
+
 class InvalidIncludeAllFolder(Exception):
     def __init__(self, path: Optional[str] = None):
         self.path = path
