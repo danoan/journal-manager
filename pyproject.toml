@@ -49,7 +49,10 @@ minversion = "6.0"
 addopts = "--cov --strict-markers" 
 xfail_strict = true
 testpaths = [
-    "tests"
+    "test"
+]
+markers = [
+    "api: tests that call external APIs",
 ]
 pythonpath = [
 "test" # Needed in order to import conftest.py in test modules
