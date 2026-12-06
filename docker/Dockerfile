@@ -9,9 +9,15 @@ RUN python -m venv venv
 ENV PATH="/journals/venv/bin:${PATH}"
 ENV JOURNAL_MANAGER_CONFIG_FOLDER="/journals/.config/journal-manager"
 
+# JM_INSTALL_FROM selects where journal-manager is installed from:
+#   index  (default) the package JM_VERSION, from the pip index PIP_INDEX_URL
+#   source           the source code of this build context (e.g. a git ref)
+ARG JM_INSTALL_FROM=index
 ARG JM_VERSION
 ARG PIP_INDEX_URL
 ARG PIP_TRUSTED_HOST
+COPY pyproject.toml README.md LICENSE.txt MANIFEST.in /journals/journal-manager-src/
+COPY src /journals/journal-manager-src/src
 COPY docker/scripts/init-stage/install-journal-manager /journals/scripts/init-stage/install-journal-manager
 COPY templates/quick-notes /journals/templates-temp/quick-notes
 RUN /journals/scripts/init-stage/install-journal-manager/install-journal-manager.sh

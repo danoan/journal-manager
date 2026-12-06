@@ -10,3 +10,4 @@ docker/http-server/node_modules
 web/test
 web/**/__pycache__
 web/**/*.egg-info
+**/__pycache__
