@@ -381,9 +381,12 @@ class BuildHttpServer(BuildStep):
             http_server = files(
                 "danoan.journal_manager.assets.templates"
             ).joinpath("http-server")
-            shutil.copytree(
-                http_server, self.http_server_folder, dirs_exist_ok=True
-            )
+            with as_file(http_server) as http_server_path:
+                shutil.copytree(
+                    http_server_path,
+                    self.http_server_folder,
+                    dirs_exist_ok=True,
+                )
 
             node_wrapper.install_dependencies(self.http_server_folder)
 
