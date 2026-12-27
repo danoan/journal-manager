@@ -44,6 +44,21 @@ class TestTemplate:
             == e_template_filepath
         )
 
+    def test_template_register_with_requirements(
+        self, f_setup_init, tmp_path, monkeypatch, capfd
+    ):
+        """
+        The requirements must be installed in the environment mkdocs runs in.
+        """
+        monkeypatch.setenv("PATH", "")
+        monkeypatch.setenv("PIP_NO_INDEX", "1")
+        template_location = __create_template__(tmp_path, "research")
+        template_location.joinpath("requirements.txt").write_text("mkdocs")
+
+        register_template("research", template_location)
+
+        assert "already satisfied: mkdocs" in capfd.readouterr().out
+
     def test_template_remove(self, f_setup_init, tmp_path):
         self.test_template_register(f_setup_init, tmp_path)
 

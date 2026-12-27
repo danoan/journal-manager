@@ -5,6 +5,7 @@ import argparse
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 
 
 # -------------------- API --------------------
@@ -60,8 +61,8 @@ def register(template_name: str, template_path: Path):
 
     requirements_filepath = template_path / "requirements.txt"
     if requirements_filepath.exists():
-        proc_args = ["pip", "install", "-r", str(requirements_filepath)]
-        subprocess.run(proc_args)
+        proc_args = ["-m", "pip", "install", "-r", str(requirements_filepath)]
+        subprocess.run([sys.executable, *proc_args])
 
     template_data = model.JournalTemplate(
         template_name, target_template_path.expanduser().as_posix()

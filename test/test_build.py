@@ -44,6 +44,30 @@ class TestBuild:
             "site", "journal-2", "index.html"
         ).exists()
 
+    def test_build_with_mkdocs_of_own_environment(
+        self, f_setup_init, tmp_path, monkeypatch
+    ):
+        """
+        pipx only adds the jm script to PATH, not the ones of its dependencies.
+        A python file of a journal must not replace a module mkdocs imports.
+        """
+        monkeypatch.setenv("PATH", "")
+        self.create_mock_journals(tmp_path)
+        tmp_path.joinpath("journal-2", "logging.py").touch()
+        build_location = tmp_path.joinpath("build")
+        build_location.mkdir()
+
+        build_journal(
+            __merge_build_instructions__(
+                build_location.as_posix(), build_index=False
+            )
+        )
+
+        for journal in ["journal-1", "journal-2"]:
+            assert build_location.joinpath(
+                "site", journal, "index.html"
+            ).exists()
+
     @pytest.mark.parametrize("build_index", [True, False])
     def test_build_by_location(self, f_setup_init, tmp_path, build_index):
         self.create_mock_journals(tmp_path)
