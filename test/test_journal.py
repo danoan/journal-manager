@@ -8,6 +8,7 @@ from danoan.journal_manager.cli.commands.template_commands.register import (
 import argparse
 from conftest import *
 from datetime import datetime
+from io import StringIO
 from pathlib import Path
 import pytest
 
@@ -160,6 +161,34 @@ class TestCreate:
             .as_posix()
         )
         assert journal_data.active == True
+
+
+class TestEdit:
+    @pytest.mark.parametrize(
+        "user_input", ["q\n", "\n", "0\n", "-1\n", "2\n", ""]
+    )
+    def test_invalid_selection(
+        self, f_setup_init, tmp_path, monkeypatch, capsys, user_input
+    ):
+        jm.register.register(tmp_path, "My Journal")
+        monkeypatch.setattr("sys.stdin", StringIO(user_input))
+        edited: list[str] = []
+        monkeypatch.setattr(jm.edit, "edit", edited.append)
+
+        jm.edit.__edit__(None)
+
+        assert "Invalid option. Exiting." in capsys.readouterr().out
+        assert not edited
+
+    def test_valid_selection(self, f_setup_init, tmp_path, monkeypatch):
+        jm.register.register(tmp_path, "My Journal")
+        monkeypatch.setattr("sys.stdin", StringIO("1\n"))
+        edited: list[str] = []
+        monkeypatch.setattr(jm.edit, "edit", edited.append)
+
+        jm.edit.__edit__(None)
+
+        assert edited == ["my-journal"]
 
 
 class TestShow:

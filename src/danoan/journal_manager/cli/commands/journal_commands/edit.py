@@ -73,7 +73,14 @@ def __edit__(journal_name: Optional[str], **kwargs):
         for i, journal in enumerate(last_three_journals, 1):
             print(f"({i}): {journal.name}")
 
-        journal_number = int(input("Which item you would like to edit? "))
+        try:
+            journal_number = int(input("Which item you would like to edit? "))
+            if not 1 <= journal_number <= len(last_three_journals):
+                raise ValueError
+        except (ValueError, EOFError):
+            print("Invalid option. Exiting.")
+            return
+
         journal_name = last_three_journals[journal_number - 1].name
 
     try:
