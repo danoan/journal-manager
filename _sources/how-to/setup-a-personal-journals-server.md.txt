@@ -65,7 +65,10 @@ ENTRYPOINT ["scripts/execution-stage/start-script/start-script.sh"]
 
 The image installs `journal-manager` from a pip index, selected with the build arguments
 `JM_VERSION`, `PIP_INDEX_URL` and `PIP_TRUSTED_HOST` (optional). The public PyPI is 
-always added as an extra index so that the dependencies are resolved. The default 
+always added as an extra index so that the dependencies are resolved. Alternatively, set
+the build argument `JM_INSTALL_FROM=source` to build `journal-manager` from the source
+code of the build context. In that case no package has to be published and `JM_VERSION`,
+`PIP_INDEX_URL` and `PIP_TRUSTED_HOST` are not needed. The default 
 **entrypoint** starts the http-server. The file-monitor service overrides it in the 
 `docker-compose.yml` that we will setup later. Before that, let us 
 define some of the helper scripts.

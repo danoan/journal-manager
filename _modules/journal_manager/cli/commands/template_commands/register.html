@@ -89,6 +89,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">subprocess</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
 
 <span class="c1"># -------------------- API --------------------</span>
@@ -146,8 +147,8 @@
 
     <span class="n">requirements_filepath</span> <span class="o">=</span> <span class="n">template_path</span> <span class="o">/</span> <span class="s2">"requirements.txt"</span>
     <span class="k">if</span> <span class="n">requirements_filepath</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-        <span class="n">proc_args</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"pip"</span><span class="p">,</span> <span class="s2">"install"</span><span class="p">,</span> <span class="s2">"-r"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">requirements_filepath</span><span class="p">)]</span>
-        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">proc_args</span><span class="p">)</span>
+        <span class="n">proc_args</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"-m"</span><span class="p">,</span> <span class="s2">"pip"</span><span class="p">,</span> <span class="s2">"install"</span><span class="p">,</span> <span class="s2">"-r"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">requirements_filepath</span><span class="p">)]</span>
+        <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">([</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">,</span> <span class="o">*</span><span class="n">proc_args</span><span class="p">])</span>
 
     <span class="n">template_data</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">JournalTemplate</span><span class="p">(</span>
         <span class="n">template_name</span><span class="p">,</span> <span class="n">target_template_path</span><span class="o">.</span><span class="n">expanduser</span><span class="p">()</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>

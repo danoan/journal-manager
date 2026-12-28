@@ -149,7 +149,10 @@ unix distribution.</p>
 </div>
 <p>The image installs <code class="docutils literal notranslate"><span class="pre">journal-manager</span></code> from a pip index, selected with the build arguments
 <code class="docutils literal notranslate"><span class="pre">JM_VERSION</span></code>, <code class="docutils literal notranslate"><span class="pre">PIP_INDEX_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">PIP_TRUSTED_HOST</span></code> (optional). The public PyPI is
-always added as an extra index so that the dependencies are resolved. The default
+always added as an extra index so that the dependencies are resolved. Alternatively, set
+the build argument <code class="docutils literal notranslate"><span class="pre">JM_INSTALL_FROM=source</span></code> to build <code class="docutils literal notranslate"><span class="pre">journal-manager</span></code> from the source
+code of the build context. In that case no package has to be published and <code class="docutils literal notranslate"><span class="pre">JM_VERSION</span></code>,
+<code class="docutils literal notranslate"><span class="pre">PIP_INDEX_URL</span></code> and <code class="docutils literal notranslate"><span class="pre">PIP_TRUSTED_HOST</span></code> are not needed. The default
 <strong>entrypoint</strong> starts the http-server. The file-monitor service overrides it in the
 <code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> that we will setup later. Before that, let us
 define some of the helper scripts.</p>
