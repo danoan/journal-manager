@@ -40,6 +40,20 @@ template_data_filepath=/home/my-user/.config/journal-manager/template_data.toml
 default_text_editor_path=nvim
 ```
 
+### Optional Bash completion
+
+To complete commands, subcommands and options, install the completion extra
+from the project directory and register `jm` in Bash:
+
+```bash
+pip install '.[completion]'
+eval "$(register-python-argcomplete jm)"
+```
+
+Try typing `jm j cre` and pressing Tab to complete `create`. To enable
+completion in future sessions, add the `eval` line to `~/.bashrc` after
+setting `JOURNAL_MANAGER_CONFIG_FOLDER`.
+
 ## Usage
 
 ### Create and edit journals

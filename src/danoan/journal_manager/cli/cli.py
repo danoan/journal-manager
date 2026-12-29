@@ -26,6 +26,13 @@ def get_parser() -> argparse.ArgumentParser:
 def main():
     utils.ensure_configuration_folder_exists()
     parser = get_parser()
+    try:
+        import argcomplete
+    except ImportError:
+        pass
+    else:
+        argcomplete.autocomplete(parser)
+
     args = parser.parse_args()
 
     if "func" in args:
