@@ -16,11 +16,37 @@ from danoan.journal_manager.cli.commands.template import (
 import argparse
 from conftest import *
 import pytest
+import subprocess
+import sys
 
 
 @pytest.fixture(scope="function")
 def f_unset_env_variable(monkeypatch):
     monkeypatch.delenv(api.ENV_JOURNAL_MANAGER_CONFIG_FOLDER, raising=False)
+
+
+@pytest.mark.usefixtures("f_set_env_variable")
+@pytest.mark.parametrize(
+    "line, expected",
+    [
+        ("jm jou", "journal"),
+        ("jm j cre", "create"),
+        ("jm build --build-l", "--build-location"),
+    ],
+)
+def test_shell_completion(line, expected, tmp_path, monkeypatch):
+    pytest.importorskip("argcomplete")
+    output = tmp_path / "completions"
+    monkeypatch.setenv("_ARGCOMPLETE", "1")
+    monkeypatch.setenv("_ARGCOMPLETE_STDOUT_FILENAME", str(output))
+    monkeypatch.setenv("COMP_LINE", line)
+    monkeypatch.setenv("COMP_POINT", str(len(line)))
+
+    subprocess.run(
+        [sys.executable, "-m", "danoan.journal_manager.cli.cli"], check=True
+    )
+
+    assert output.read_text().strip() == expected
 
 
 @pytest.mark.usefixtures("f_set_env_variable")
