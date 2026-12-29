@@ -1,5 +1,10 @@
 #! /usr/bin/env bash
 
+# Directory notifications only refresh the watch list. Never treat a
+# directory (or a vanished file) as a journal build input.
+MODIFIED_FILE="$1"
+[[ -f "${MODIFIED_FILE}" ]] || exit 0
+
 SCRIPT_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 INPUT_FOLDER="${SCRIPT_PATH}/input"
@@ -10,8 +15,6 @@ mkdir -p "${OUTPUT_FOLDER}"
 TEMP_BUILD_FOLDER="${OUTPUT_FOLDER}/build"
 rm -rf "${TEMP_BUILD_FOLDER}"
 mkdir -p "${TEMP_BUILD_FOLDER}"
-
-MODIFIED_FILE="$1"
 
 LIST_OF_MONITORED_FOLDERS=()
 {% for journal_files_folder in data.journals_files_folder %}
@@ -33,7 +36,7 @@ done
 
 JOURNALS_SITE_FOLDER="{{data.journals_site_folder}}"
 
-if [ -n ${JOURNAL_FOLDER_NAME} ]; then
+if [[ -n "${JOURNAL_FOLDER_NAME}" ]]; then
 
 	JOURNAL_LOCATION_FOLDER="${JOURNAL_FOLDER_PATH}"
 	echo "Rebuilding: ${JOURNAL_LOCATION_FOLDER}"

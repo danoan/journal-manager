@@ -9,20 +9,19 @@ function handler_signal_int() {
 
 trap handler_signal_int SIGINT
 
-LIST_OF_MONITORED_FILES=()
-{% for journal_files_folder in data.journals_files_folder %}
-echo "Folder: {{journal_files_folder}}"
-while read -r FILE_PATH; do
-	LIST_OF_MONITORED_FILES+=("${FILE_PATH}")
-done < <(find "{{journal_files_folder}}" -type f)
-{% endfor %}
-
-# echo "Monitored Files: ${LIST_OF_MONITORED_FILES[@]}"
-
+# entr exits with status 2 when the directory contents change. Re-scan
+# the journal roots on every such exit, including empty directories so
+# that additions inside them are detected too.
 while true; do
-	echo "Directory has changed!"
-	# find "{{data.journals_files_folder}}" -type f | entr -n -d "${SCRIPT_PATH}/file-monitor-action.sh" /_
-	for FILE in ${LIST_OF_MONITORED_FILES[@]}; do
-		echo "${FILE}"
-	done | entr -n -d "${SCRIPT_PATH}/file-monitor-action.sh" /_
+	echo "Refreshing monitored paths"
+	{
+{% for journal_files_folder in data.journals_files_folder %}
+		find "{{journal_files_folder}}" -type f -o -type d
+{% endfor %}
+		:
+	} | entr -n -d -p "${SCRIPT_PATH}/file-monitor-action.sh" /_
+	STATUS=$?
+	if [[ ${STATUS} -ne 2 ]]; then
+		exit "${STATUS}"
+	fi
 done
